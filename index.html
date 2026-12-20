@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIOU Grading Calculator 2026 | Spring Result Check</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f0f4ff;padding:15px}
+.box{max-width:480px;margin:20px auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.logo{text-align:center;color:#0b3d91;font-size:28px;font-weight:900;margin:0}
+.sub{text-align:center;color:#555;font-size:14px;margin:5px 0 18px}
+label{font-weight:bold;display:block;margin-top:14px}
+input{width:100%;padding:13px;margin-top:6px;border:2px solid #ddd;border-radius:10px;font-size:16px}
+button{width:100%;padding:14px;margin-top:20px;background:#0b3d91;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
+button:hover{background:#08306f}
+#result{display:none;margin-top:20px;background:#e8f5e9;border:2px solid #2e7d32;border-radius:12px;padding:16px;text-align:center}
+#result h2{margin:0;font-size:38px;color:#0b3d91}
+.grade{font-size:22px;font-weight:bold}
+.pass{color:green}.fail{color:red}
+table{width:100%;margin-top:18px;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #ddd;padding:8px;text-align:center}
+th{background:#0b3d91;color:#fff}
+.note{font-size:12px;color:#666;text-align:center;margin-top:12px}
+.ad{margin:18px 0;background:#fff3cd;border:1px dashed #e6a817;padding:14px;text-align:center;border-radius:10px;font-size:13px;color:#555}
+</style>
+</head>
+<body>
+<div class="box">
+<p class="logo">AIOU RESULT</p>
+<p class="sub">Grading Calculator - Spring 2026<br>Assignment 30% + Final Exam 70%</p>
+
+<label>Assignment Marks (100 me se)</label>
+<input type="number" id="assign" placeholder="e.g. 85" max="100" min="0">
+
+<label>Final Exam Marks (100 me se)</label>
+<input type="number" id="final" placeholder="e.g. 65" max="100" min="0">
+
+<button onclick="calc()">Calculate Result</button>
+
+<div id="result"></div>
+
+<div class="ad">AD SPACE - Yahan AdSense Ad Aaye Ga</div>
+
+<table>
+<tr><th>Marks %</th><th>Grade</th><th>Status</th></tr>
+<tr><td>80 - 100</td><td>A</td><td>Pass</td></tr>
+<tr><td>70 - 79</td><td>B</td><td>Pass</td></tr>
+<tr><td>60 - 69</td><td>C</td><td>Pass</td></tr>
+<tr><td>50 - 59</td><td>D</td><td>Pass</td></tr>
+<tr><td>40 - 49</td><td>E</td><td>Pass</td></tr>
+<tr><td>0 - 39</td><td>F</td><td>Fail</td></tr>
+</table>
+<p class="note">Note: Ye calculator AIOU ke official grading rule ke mutabiq andaza batata hai. Final result AIOU CMS se confirm karein.</p>
+</div>
+
+<script>
+function calc(){
+let a=parseFloat(document.getElementById('assign').value);
+let f=parseFloat(document.getElementById('final').value);
+if(isNaN(a)||isNaN(f)){alert('Dono marks likhein!');return;}
+if(a>100||f>100||a<0||f<0){alert('Marks 0 se 100 ke darmiyan likhein!');return;}
+let total=(a*0.30)+(f*0.70);
+let grade='',status='',cls='pass';
+if(total>=80){grade='A';status='PASS - Excellent!';}
+else if(total>=70){grade='B';status='PASS - Very Good!';}
+else if(total>=60){grade='C';status='PASS - Good';}
+else if(total>=50){grade='D';status='PASS';}
+else if(total>=40){grade='E';status='PASS - Just Pass';}
+else{grade='F';status='FAIL - Re-Appear';cls='fail';}
+let r=document.getElementById('result');
+r.style.display='block';
+r.innerHTML='<p style="margin:0">Aapka Total</p><h2>'+total.toFixed(1)+'%</h2><p class="grade">Grade: '+grade+'</p><p class="grade '+cls+'">'+status+'</p><p style="font-size:13px">Assignment: '+a+' | Final: '+f+'</p>';
+}
+</script>
+</body>
+</html>
