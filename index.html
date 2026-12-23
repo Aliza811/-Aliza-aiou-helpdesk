@@ -1,103 +1,124 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AIOU Result Check - Aliza</title>
+<title>Aliza AIOU Help Desk - All AIOU Links, Calculator, Books</title>
 <style>
-body{font-family:Arial;background:#f0f2f5;margin:0;padding:15px}
-.box{max-width:500px;background:white;margin:auto;padding:20px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
-h1{text-align:center;color:#0d4a2b;font-size:22px}
-h3{color:#0d4a2b}
-input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box;font-size:16px}
-button{width:100%;padding:13px;background:#0d7a43;color:white;border:none;border-radius:8px;font-size:17px;font-weight:bold;cursor:pointer}
-button:hover{background:#095c32}
-.result{margin-top:15px;padding:15px;border-radius:10px;background:#e8f5e9;border:2px solid #0d7a43;display:none;text-align:center}
-.result b{font-size:18px}
-.notfound{margin-top:15px;padding:12px;background:#ffebee;border-radius:10px;color:#c62828;display:none;text-align:center}
-hr{margin:25px 0}
-.small{font-size:13px;color:#666;text-align:center}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f2f7f3;color:#222}
+header{background:linear-gradient(135deg,#0a3d24,#0f5c36);color:#fff;text-align:center;padding:28px 15px 22px;border-radius:0 0 28px 28px}
+.logo{width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+header h1{font-size:28px;margin-top:12px;line-height:1.2}
+header p{opacity:.9;margin-top:6px;font-size:14px}
+.search-box{max-width:600px;margin:16px auto 0;background:#fff;border-radius:30px;padding:6px 6px 6px 16px;display:flex}
+.search-box input{flex:1;border:none;outline:none;font-size:15px}
+.search-box button{background:#ff9800;color:#fff;border:none;padding:10px 18px;border-radius:25px;font-weight:bold}
+.wrap{max-width:750px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.card h2{font-size:19px;color:#0a3d24;margin-bottom:4px}
+.card small{color:#777}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.btn{display:block;text-decoration:none;text-align:center;background:#0a3d24;color:#fff;padding:14px 8px;border-radius:14px;font-weight:700;font-size:14px;line-height:1.3}
+.btn span{font-size:26px;display:block;margin-bottom:4px;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.btn.orange{background:#ff6f00}.btn.blue{background:#1565c0}.btn.purple{background:#6a1b9a}.btn.teal{background:#00838f}.btn.red{background:#c62828}.btn.pink{background:#ad1457}
+.btn:active{transform:scale(.97)}
+input,select{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:12px;margin-top:10px;font-size:15px;outline:none}
+.calc-btn{width:100%;background:#0a3d24;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:800;margin-top:12px;font-size:16px}
+.result{display:none;margin-top:14px;background:#e8f5e9;border:2px dashed #0a3d24;padding:14px;border-radius:14px;text-align:center}
+.result b{font-size:22px;color:#0a3d24}
+footer{text-align:center;padding:20px;color:#777;font-size:13px}
+.note{background:#fff3e0;border-left:4px solid #ff9800;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:10px}
 </style>
 </head>
 <body>
-<div class="box">
-<h1>🎓 AIOU Result Check</h1>
-<p class="small">Apni ID daalo, apna Result dekho</p>
 
-<h3>1. Result By ID Check Karo</h3>placeholder="Apni Student ID Likho - Misal: 000123456"
-<button onclick="checkResult()">Result Dekho</button>
+<header>
+<img src="logo.jpg" class="logo" alt="Aliza AIOU Help Desk Logo">
+<h1>Aliza AIOU Help Desk</h1>
+<p>AIOU Ke Tamam Links, Calculator, Books & Guide — Ek Jagah</p>
+<div class="search-box">
+<input id="searchInput" placeholder="Kya dhondna hai? misal: Result, Books, CMS...">
+<button onclick="doSearch()">Search 🔍</button>
+</div>
+</header>
 
-<div id="showResult" class="result"></div>
-<div id="notFound" class="notfound">Ye ID list me nahi mili. Neeche Calculator se apne marks daal ke check karo.</div>
+<div class="wrap">
 
-<hr>
-
-<h3>2. Calculator Se Khud Check Karo</h3>
-<input type="text" id="sname" placeholder="Apna Naam">
-<select id="program">
-<option value="Matric">Matric</option>
-<option value="FA">FA / FSc</option>
-<option value="BA">BA / B.Com</option>
-<option value="BS">BS (GPA Wala)</option>
-<option value="B.Ed">B.Ed (GPA Wala)</option>
-<option value="MA">MA / MSc (GPA Wala)</option>
-</select>
-<input type="number" id="assign" placeholder="Assignment Marks (0-100)">
-<input type="number" id="final" placeholder="Final / Paper Marks (0-100)">
-<button onclick="calc()">Calculate Grade</button>
-<div id="calcResult" class="result"></div>
-
-<p class="small">Note: Ye result aap ke daale hue marks se banta hai. Official result AIOU ki website se confirm karein.</p>
+<!-- PORTALS -->
+<div class="card">
+<h2>🎓 AIOU Important Portals</h2><small>Click karo, direct official site khule gi</small>
+<div class="grid">
+<a class="btn" href="https://aaghi.aiou.edu.pk/" target="_blank"><span>💻</span>Aaghi LMS Portal<br><small style="font-weight:400">Online Classes</small></a>
+<a class="btn blue" href="https://www.aiou.edu.pk/cms-continuing-students" target="_blank"><span>👤</span>CMS Portal<br><small style="font-weight:400">Continuing Students</small></a>
+<a class="btn orange" href="https://result.aiou.edu.pk/" target="_blank"><span>📊</span>Result Check<br><small style="font-weight:400">Official Result</small></a>
+<a class="btn purple" href="https://www.aiou.edu.pk/oas-fresh-admission" target="_blank"><span>📝</span>Fresh Admission<br><small style="font-weight:400">New Admission</small></a>
+</div>
 </div>
 
+<!-- CALCULATOR -->
+<div class="card">
+<h2>🧮 Marks / Grade Calculator</h2><small>AIOU Formula: Assignment 30% + Final 70%</small>
+<input id="name" placeholder="Apna Naam likhein">
+<input id="sid" placeholder="Student ID / Roll No">
+<input type="number" id="assign" placeholder="Assignment Marks (0-100)">
+<input type="number" id="final" placeholder="Final Exam Marks (0-100)">
+<button class="calc-btn" onclick="calc()">Calculate Result ✨</button>
+<div class="result" id="res"></div>
+</div>
+
+<!-- STUDY -->
+<div class="card">
+<h2>📚 Study Material</h2><small>Books, Assignments, Past Papers</small>
+<div class="grid">
+<a class="btn teal" href="https://www.aiou.edu.pk/Books%20Soft.asp" target="_blank"><span>📖</span>E-Books Download</a>
+<a class="btn pink" href="https://www.aiou.edu.pk/assignment-schedule" target="_blank"><span>🗓️</span>Assignment Schedule</a>
+<a class="btn red" href="https://www.aiou.edu.pk/assignments-qp" target="_blank"><span>📄</span>Assignment / Past Papers</a>
+<a class="btn blue" href="https://www.aiou.edu.pk/prospectus" target="_blank"><span>📘</span>Prospectus & Fee</a>
+</div>
+<div class="note"><b>Past Paper Kaise Dhondein?</b><br>Upar wale <b>Assignment / Past Papers</b> button pe apna Course Code likh ke search karein. Misal: 1423, 8605, 386</div>
+</div>
+
+<!-- HELP -->
+<div class="card">
+<h2>📞 Help & Verification</h2><small>Regional Offices, Contact & Verification</small>
+<div class="grid">
+<a class="btn" href="https://www.aiou.edu.pk/contact-us" target="_blank"><span>📍</span>Regional Offices<br><small style="font-weight:400">Address & Phone</small></a>
+<a class="btn orange" href="https://dts.aiou.edu.pk/" target="_blank"><span>✅</span>Degree Verification<br><small style="font-weight:400">Case ID Check</small></a>
+</div>
+<div class="note">⚠️ <b>Note:</b> Ye site AIOU ki official site nahi hai. Ye ek <b>Help Guide</b> hai jo students ko official links ek jagah deti hai. Koi data save nahi hota.</div>
+</div>
+
+</div>
+<footer>Made with ❤️ by Aliza | Aliza AIOU Help Desk<br>For AIOU Students</footer>
+
 <script>
-// ==== YAHAN APNI RESULT LIST DALO ====
-// Aise ek line me ek student add karo:
-// "ID": {name:"Naam", program:"BS", percent:78, grade:"B", gpa:"3.0", status:"PASS"},
-
-const results = {
-"000123456": {name:"Fatima", program:"BS", percent:78, grade:"B", gpa:"3.0", status:"PASS"},
-"000123457": {name:"Ali", program:"Matric", percent:65, grade:"C", gpa:"-", status:"PASS"},
-"000123458": {name:"Ayesha", program:"FA", percent:42, grade:"F", gpa:"-", status:"RE-APPEAR"}
-// ==== LIST KHATAM ====
-
-function checkResult(){
-let id = document.getElementById("sid").value.trim();
-let box = document.getElementById("showResult");
-let nf = document.getElementById("notFound");
-if(results[id]){
-let r = results[id];
-box.style.display="block"; nf.style.display="none";
-box.innerHTML = `Name: <b>${r.name}</b><br>ID: <b>${id}</b><br>Program: <b>${r.program}</b><br><br>Total: <b>${r.percent}%</b><br>Grade: <b>${r.grade}</b><br>GPA: <b>${r.gpa}</b><br>Status: <b>${r.status}</b>`;
-} else {
-box.style.display="none"; nf.style.display="block";
-}
-}
-
 function calc(){
-let name = document.getElementById("sname").value;
-let prog = document.getElementById("program").value;
-let a = parseFloat(document.getElementById("assign").value) || 0;
-let f = parseFloat(document.getElementById("final").value) || 0;
-let total = (a*0.30 + f*0.70);
-let grade="", status="";
-if(total>=80) grade="A";
-else if(total>=70) grade="B";
-else if(total>=60) grade="C";
-else if(total>=50) grade="D";
-else grade="F";
-if(total>=50) status="PASS"; else status="RE-APPEAR";
-let gpa = "-";
-if(prog=="BS" || prog=="B.Ed" || prog=="MA"){
-if(total>=80) gpa="4.0";
-else if(total>=70) gpa="3.0";
-else if(total>=60) gpa="2.5";
-else if(total>=50) gpa="2.0";
-else gpa="0.0";
+let n=document.getElementById('name').value||'Student';
+let id=document.getElementById('sid').value||'-';
+let a=parseFloat(document.getElementById('assign').value);
+let f=parseFloat(document.getElementById('final').value);
+if(isNaN(a)||isNaN(f)){alert('Please Assignment aur Final dono marks likhein');return;}
+let total=(a*0.30)+(f*0.70);
+let grade= total>=80?'A': total>=70?'B': total>=60?'C': total>=50?'D':'F';
+let status= total>=50?'PASS ✅':'FAIL ❌';
+let box=document.getElementById('res');
+box.style.display='block';
+box.innerHTML=`<div>${n} | ID: ${id}</div><b>${total.toFixed(1)}% | Grade ${grade} | ${status}</b><div style="margin-top:6px;font-size:13px">Assignment: ${a} | Final: ${f}</div>`;
 }
-let box = document.getElementById("calcResult");
-box.style.display="block";
-box.innerHTML = `Name: <b>${name}</b><br>Program: <b>${prog}</b><br><br>Total: <b>${total.toFixed(1)}%</b><br>Grade: <b>${grade}</b><br>GPA: <b>${gpa}</b><br>Status: <b>${status}</b>`;
+function doSearch(){
+let q=document.getElementById('searchInput').value.toLowerCase();
+if(q.includes('result')) window.open('https://result.aiou.edu.pk/','_blank');
+else if(q.includes('book')) window.open('https://www.aiou.edu.pk/Books%20Soft.asp','_blank');
+else if(q.includes('cms')) window.open('https://www.aiou.edu.pk/cms-continuing-students','_blank');
+else if(q.includes('lms')||q.includes('aaghi')) window.open('https://aaghi.aiou.edu.pk/','_blank');
+else if(q.includes('admission')) window.open('https://www.aiou.edu.pk/oas-fresh-admission','_blank');
+else if(q.includes('prospectus')||q.includes('fee')) window.open('https://www.aiou.edu.pk/prospectus','_blank');
+else if(q.includes('assignment')||q.includes('paper')) window.open('https://www.aiou.edu.pk/assignments-qp','_blank');
+else if(q.includes('contact')||q.includes('office')) window.open('https://www.aiou.edu.pk/contact-us','_blank');
+else alert('Upar wale buttons me se select karein - Result, Books, CMS, LMS sab mojood hai');
 }
 </script>
 </body>
