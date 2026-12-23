@@ -1,2 +1,2 @@
-# Aiou-Grading-Calculator
-AIOU Grading Calculator - Spring 2026 | Assignment 30% + Final Exam 70% se apna total %, grade aur Pass/Fail check karein. Free tool for AIOU students.
+#Aliza-aiou-helpdesk
+Aliza AIOU Help Desk 2027|  All AIOU Official Links, LMS, CMS, Result, Books, Assignments & Grade Calculator in One Place for Students.
